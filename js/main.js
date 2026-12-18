@@ -1,0 +1,73 @@
+const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+mobileMenuBtn.setAttribute('aria-expanded', 'false');
+mobileMenuBtn.addEventListener('click', () => {
+    const isOpen = !mobileMenu.classList.toggle('hidden');
+    mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+    mobileMenuBtn.innerHTML = isOpen ? '<i class="fa-solid fa-xmark text-xl"></i>' : '<i class="fa-solid fa-bars text-xl"></i>';
+});
+mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars text-xl"></i>';
+    });
+});
+
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-message').textContent = message;
+    toast.classList.remove('translate-y-20', 'opacity-0');
+    setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+}
+
+async function copyText(text, successMsg) {
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+        } else {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+        }
+        showToast(successMsg);
+    } catch (err) {
+        showToast('Kopieren fehlgeschlagen.');
+    }
+}
+
+// Kontaktformular: öffnet das E-Mail-Programm mit vorausgefüllter Nachricht (statische Seite, kein Backend nötig)
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const body = `${message}\n\n---\n${name}\n${email}`;
+    window.location.href = `mailto:raoul.eymard.rosamond@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    showToast(`Vielen Dank, ${name}! Ihr E-Mail-Programm wird geöffnet.`);
+});
+
+// Aktiver Navigationslink + Einblend-Animation
+const navLinks = document.querySelectorAll('.nav-link');
+const sections = document.querySelectorAll('section[id]');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+        }
+    });
+}, { threshold: 0.15 });
+sections.forEach(section => observer.observe(section));
+
+const backToTop = document.getElementById('back-to-top');
+window.addEventListener('scroll', () => {
+    const show = window.scrollY > 600;
+    backToTop.classList.toggle('hidden', !show);
+    backToTop.classList.toggle('flex', show);
+}, { passive: true });
+backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
