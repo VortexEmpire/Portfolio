@@ -114,7 +114,7 @@ function applyTheme(light) {
     document.body.classList.toggle('light', light);
     themeBtn.innerHTML = light ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
     themeBtn.setAttribute('aria-label', light ? 'Dunkelmodus' : 'Hellmodus');
-    localStorage.setItem('theme', light ? 'light' : 'dark');
+    localStorage.setItem('theme-v2', light ? 'light' : 'dark');
 }
-applyTheme(localStorage.getItem('theme') === 'light');
+applyTheme(localStorage.getItem('theme-v2') === 'light');
 themeBtn.addEventListener('click', () => applyTheme(!document.body.classList.contains('light')));
