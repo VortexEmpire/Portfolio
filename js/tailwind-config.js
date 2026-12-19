@@ -7,8 +7,8 @@ tailwind.config = {
                     colors: {
                         primary: '#0b0b10',    // Noir profond
                         secondary: '#17171f',  // Noir doux
-                        accent: '#d4af37',     // Doré
-                        accentHover: '#b8912f' // Doré foncé
+                        accent: '#6366f1',     // Doré
+                        accentHover: '#4f46e5' // Doré foncé
                     }
                 }
             }
