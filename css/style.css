@@ -12,3 +12,17 @@ body { background: radial-gradient(1200px 600px at 80% -10%, rgba(212,175,55,.18
 .nav-link.active { color:#e9c766 !important; }
 :focus-visible { outline:2px solid #d4af37; outline-offset:3px; }
 @media (prefers-reduced-motion: reduce) { html{scroll-behavior:auto} .reveal{opacity:1;transform:none;transition:none} }
+
+/* --- Thème moderne interactif (2026-12-19) --- */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at var(--mx,80%) var(--my,10%),rgba(212,175,55,.14),transparent 60%);transition:background .3s ease;pointer-events:none}
+#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#f6e27a,#d4af37,#b8912f);z-index:60;box-shadow:0 0 12px rgba(212,175,55,.7)}
+.glass{background:rgba(255,255,255,.04);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.card-hover{transform-style:preserve-3d;will-change:transform}
+.typing-caret::after{content:"|";color:#e9c766;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.floaty{animation:floaty 5s ease-in-out infinite}
+.gold-btn{position:relative;overflow:hidden}
+.gold-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45),transparent 70%);transform:translateX(-120%);transition:transform .6s ease}
+.gold-btn:hover::after{transform:translateX(120%)}
+@media (prefers-reduced-motion: reduce){.floaty,.typing-caret::after{animation:none}}

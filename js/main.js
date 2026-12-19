@@ -71,3 +71,45 @@ window.addEventListener('scroll', () => {
     backToTop.classList.toggle('flex', show);
 }, { passive: true });
 backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// --- Interactions modernes (2026-12-19) ---
+// Barre de progression de lecture
+const progress = document.createElement('div');
+progress.id = 'scroll-progress';
+document.body.appendChild(progress);
+window.addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
+}, { passive: true });
+
+// Halo doré qui suit la souris
+window.addEventListener('pointermove', (e) => {
+    document.body.style.setProperty('--mx', (e.clientX / innerWidth * 100) + '%');
+    document.body.style.setProperty('--my', (e.clientY / innerHeight * 100) + '%');
+}, { passive: true });
+
+// Effet machine à écrire dans le hero
+const typingEl = document.getElementById('typing');
+if (typingEl) {
+    const words = ['PHP · CodeIgniter', 'Java', 'JavaScript', 'Webentwicklung'];
+    let wi = 0, ci = 0, deleting = false;
+    (function type() {
+        const word = words[wi];
+        typingEl.textContent = word.slice(0, ci);
+        if (!deleting && ci < word.length) { ci++; setTimeout(type, 90); }
+        else if (!deleting) { deleting = true; setTimeout(type, 1600); }
+        else if (ci > 0) { ci--; setTimeout(type, 45); }
+        else { deleting = false; wi = (wi + 1) % words.length; setTimeout(type, 350); }
+    })();
+}
+
+// Cartes 3D qui suivent la souris (tilt)
+document.querySelectorAll('.card-hover').forEach(card => {
+    card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5;
+        const y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+    });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+});
