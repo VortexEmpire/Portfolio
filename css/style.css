@@ -1,6 +1,6 @@
 :root { color-scheme: dark; }
 html { scroll-behavior: smooth; }
-body { background: radial-gradient(1200px 600px at 80% -10%, rgba(212,175,55,.18), transparent 60%), radial-gradient(900px 500px at -10% 20%, rgba(212,175,55,.10), transparent 55%), #0b0b10; }
+body { background: #0b0b10; }
 ::selection { background:#d4af37; color:#111; }
 .gold-text { background: linear-gradient(120deg,#f6e27a,#d4af37 45%,#b8912f); -webkit-background-clip:text; background-clip:text; color:transparent; }
 .gold-btn { background: linear-gradient(120deg,#f6e27a,#d4af37 55%,#b8912f); color:#111827; box-shadow:0 12px 30px rgba(212,175,55,.25); }
