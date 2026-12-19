@@ -25,3 +25,16 @@ body { background: #0b0b10; }
 .gold-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45),transparent 70%);transform:translateX(-120%);transition:transform .6s ease}
 .gold-btn:hover::after{transform:translateX(120%)}
 @media (prefers-reduced-motion: reduce){.floaty,.typing-caret::after{animation:none}}
+
+/* --- Mode clair --- */
+body.light{background:#f7f5ef;color:#1c1c22}
+body.light header{background:rgba(255,255,255,.85)!important}
+body.light .text-white,body.light h1,body.light h2,body.light h3{color:#17171f!important}
+body.light .text-zinc-200,body.light .text-zinc-300{color:#3a3a44!important}
+body.light .text-zinc-400,body.light .text-zinc-500{color:#6b6b76!important}
+body.light .bg-zinc-900\/80,body.light .bg-zinc-900,body.light .bg-zinc-950{background:#ffffff!important}
+body.light .border-white\/10,body.light .border-white\/15{border-color:rgba(0,0,0,.12)!important}
+body.light .bg-white\/5{background:rgba(0,0,0,.05)!important}
+body.light input,body.light textarea{background:#fff!important;color:#17171f!important;border-color:rgba(0,0,0,.15)!important}
+body.light #ueber-mich{background:#f7f5ef!important}
+body.light #ueber-mich .bg-gradient-to-b{display:none}

@@ -107,3 +107,14 @@ document.querySelectorAll('.card-hover').forEach(card => {
     });
     card.addEventListener('pointerleave', () => { card.style.transform = ''; });
 });
+
+// --- Changeur de mode clair / sombre ---
+const themeBtn = document.getElementById('theme-toggle');
+function applyTheme(light) {
+    document.body.classList.toggle('light', light);
+    themeBtn.innerHTML = light ? '<i class="fa-solid fa-moon"></i>' : '<i class="fa-solid fa-sun"></i>';
+    themeBtn.setAttribute('aria-label', light ? 'Dunkelmodus' : 'Hellmodus');
+    localStorage.setItem('theme', light ? 'light' : 'dark');
+}
+applyTheme(localStorage.getItem('theme') === 'light');
+themeBtn.addEventListener('click', () => applyTheme(!document.body.classList.contains('light')));
