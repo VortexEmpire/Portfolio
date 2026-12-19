@@ -116,5 +116,5 @@ function applyTheme(light) {
     themeBtn.setAttribute('aria-label', light ? 'Dunkelmodus' : 'Hellmodus');
     localStorage.setItem('theme', light ? 'light' : 'dark');
 }
-applyTheme(localStorage.getItem('theme') === 'light');
+applyTheme(localStorage.getItem('theme') !== 'dark');
 themeBtn.addEventListener('click', () => applyTheme(!document.body.classList.contains('light')));
