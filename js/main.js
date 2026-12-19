@@ -82,12 +82,6 @@ window.addEventListener('scroll', () => {
     progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
 }, { passive: true });
 
-// Halo doré qui suit la souris
-window.addEventListener('pointermove', (e) => {
-    document.body.style.setProperty('--mx', (e.clientX / innerWidth * 100) + '%');
-    document.body.style.setProperty('--my', (e.clientY / innerHeight * 100) + '%');
-}, { passive: true });
-
 // Effet machine à écrire dans le hero
 const typingEl = document.getElementById('typing');
 if (typingEl) {
