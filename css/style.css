@@ -62,3 +62,6 @@ body.light .keep-white{color:#fff!important}
 body.light .gold-btn.text-white{color:#fff!important}
 body.light .gold-btn{border-color:#f7f5ef!important}
 body.light .text-zinc-100{color:#26262f!important}
+
+body.light .logo-wrap{background-color:#fff}
+body.light .logo-img{filter:url(#logo-black-to-transparent)}
