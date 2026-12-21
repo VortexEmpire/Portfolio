@@ -73,15 +73,6 @@ window.addEventListener('scroll', () => {
 backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
 // --- Interactions modernes (2026-12-19) ---
-// Barre de progression de lecture
-const progress = document.createElement('div');
-progress.id = 'scroll-progress';
-document.body.appendChild(progress);
-window.addEventListener('scroll', () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    progress.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + '%';
-}, { passive: true });
-
 // Effet machine à écrire dans le hero
 const typingEl = document.getElementById('typing');
 if (typingEl) {

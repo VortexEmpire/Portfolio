@@ -14,7 +14,6 @@ body { background: #0b0b10; }
 @media (prefers-reduced-motion: reduce) { html{scroll-behavior:auto} .reveal{opacity:1;transform:none;transition:none} }
 
 /* --- Thème moderne interactif (2026-12-19) --- */
-#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#a5b4fc,#6366f1,#4f46e5);z-index:60;box-shadow:0 0 12px rgba(99,102,241,.7)}
 .glass{background:rgba(255,255,255,.04);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .card-hover{transform-style:preserve-3d;will-change:transform}
 .typing-caret::after{content:"|";color:#818cf8;animation:blink 1s steps(1) infinite}
