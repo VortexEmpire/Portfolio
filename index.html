@@ -16,7 +16,7 @@
     <!-- Font Awesome für Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="js/tailwind-config.js"></script>
-    <link rel="stylesheet" href="css/style.css?v=15">
+    <link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body class="bg-[#0b0b10] text-zinc-200 font-sans antialiased selection:bg-[#6366f1] selection:text-black">
 
@@ -234,9 +234,9 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Projekt 1 -->
-                <div class="bg-zinc-900/80 border border-white/10 card-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-[#6366f1]/60 transition-all">
+                <div id="java-card" role="button" tabindex="0" aria-haspopup="dialog" title="Details ansehen" class="bg-zinc-900/80 border border-white/10 card-hover rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-[#6366f1]/60 transition-all cursor-pointer">
                     <div>
-                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80&auto=format&fit=crop" alt="Java-Code auf einem Bildschirm" loading="lazy" class="w-full h-44 object-cover rounded-xl border border-white/10 mb-6">
+                        <img id="java-card-img" alt="Startbildschirm der Java-Anwendung zur Anwesenheits- und Urlaubsverwaltung" loading="lazy" class="w-full h-44 object-cover object-top rounded-xl border border-white/10 mb-6">
                         <div class="w-12 h-12 rounded-xl gold-btn text-white flex items-center justify-center mb-6">
                             <i class="fa-solid fa-desktop text-xl"></i>
                         </div>
@@ -249,6 +249,7 @@
                         <span class="text-xs font-semibold bg-white/5 text-[#818cf8] border border-[#6366f1]/25 px-3 py-1 rounded-lg">Java</span>
                         <span class="text-xs font-semibold bg-white/5 text-zinc-200 border border-white/10 px-3 py-1 rounded-lg">Desktop-App</span>
                         <span class="text-xs font-semibold bg-white/5 text-zinc-200 border border-white/10 px-3 py-1 rounded-lg">Datenbank</span>
+                        <span class="text-xs font-semibold bg-[#6366f1]/15 text-[#a5b4fc] border border-[#6366f1]/40 px-3 py-1 rounded-lg ml-auto">Details ansehen →</span>
                     </div>
                 </div>
 
@@ -273,6 +274,27 @@
             </div>
         </div>
     </section>
+
+
+    <!-- Grosse Karte Java (details du logiciel) -->
+    <div id="java-modal" class="java-modal" hidden role="dialog" aria-modal="true" aria-labelledby="java-modal-title">
+        <div class="java-modal-backdrop" data-close></div>
+        <div class="java-modal-card" id="java-modal-card">
+            <button class="java-modal-close" data-close aria-label="Schließen"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="java-modal-title" class="text-2xl sm:text-3xl font-bold mb-3">Mitarbeiteranwesenheits- und Urlaubsverwaltung</h3>
+            <p class="java-modal-text">Desktop-Software in Java (Swing) zur Verwaltung von Mitarbeitern, Anwesenheiten und Urlaub: Mitarbeiter anlegen, ändern, suchen und löschen, Urlaubsanträge und verbleibende Urlaubstage, tägliche Anwesenheitserfassung, Abwesenheitsliste und Gehaltsabrechnung als PDF. Die Datenbank ist eingebettet, die Anwendung wird als Windows-Installationsprogramm ausgeliefert und ist auf Deutsch, Englisch und Französisch verfügbar.</p>
+            <div class="flex flex-wrap gap-2 my-5">
+                <span class="text-xs font-semibold bg-white/5 text-[#818cf8] border border-[#6366f1]/25 px-3 py-1 rounded-lg">Java Swing</span>
+                <span class="text-xs font-semibold bg-white/5 border border-white/10 px-3 py-1 rounded-lg">Eingebettete Datenbank</span>
+                <span class="text-xs font-semibold bg-white/5 border border-white/10 px-3 py-1 rounded-lg">Windows-Installer</span>
+                <span class="text-xs font-semibold bg-white/5 border border-white/10 px-3 py-1 rounded-lg">DE / EN / FR</span>
+                <span class="text-xs font-semibold bg-white/5 border border-white/10 px-3 py-1 rounded-lg">PDF-Gehaltsabrechnung</span>
+            </div>
+            <figure class="java-shot"><img id="shot-accueil" alt="Startbildschirm der Anwendung"><figcaption>Startbildschirm mit Live-Zählern</figcaption></figure>
+            <figure class="java-shot"><img id="shot-employes" alt="Mitarbeiterverwaltung"><figcaption>Mitarbeiterverwaltung</figcaption></figure>
+            <figure class="java-shot"><img id="shot-allemand" alt="Oberfläche auf Deutsch"><figcaption>Oberfläche auf Deutsch (auch Englisch und Französisch)</figcaption></figure>
+        </div>
+    </div>
 
     <!-- Bildung -->
     <section id="bildung" class="reveal py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -489,7 +511,7 @@
         <i class="fa-solid fa-arrow-up"></i>
     </button>
 
-    <script src="js/main.js?v=12" defer></script>
+    <script src="js/main.js?v=13" defer></script>
     <p class="text-center text-xs text-zinc-500 pb-6">Fotos: <a href="https://unsplash.com" class="hover:text-[#818cf8] underline">Unsplash</a> (freie Lizenz)</p>
 </body>
 </html>

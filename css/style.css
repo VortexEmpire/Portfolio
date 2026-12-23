@@ -65,3 +65,20 @@ body.light .text-zinc-100{color:#26262f!important}
 body.light .sprach-badge{background:#ffffff!important;border-color:rgba(99,102,241,.35)!important;box-shadow:0 12px 30px rgba(79,70,229,.18)}
 body.light .sprach-badge .text-white{color:#17171f!important}
 body.light .sprach-badge .text-zinc-400{color:#6b6b76!important}
+
+/* --- Grosse carte Java --- */
+.java-modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:1rem}
+.java-modal[hidden]{display:none}
+.java-modal-backdrop{position:absolute;inset:0;background:rgba(5,5,12,.72);backdrop-filter:blur(6px);opacity:0;transition:opacity .35s ease}
+.java-modal.open .java-modal-backdrop{opacity:1}
+.java-modal-card{position:relative;width:min(920px,100%);max-height:92vh;overflow-y:auto;border-radius:24px;padding:2rem;background:#101018;color:#f4f4f5;border:1px solid rgba(129,140,248,.35);box-shadow:0 30px 80px rgba(0,0,0,.55);transform-origin:top left}
+body.light .java-modal-card{background:#fff;color:#17171f}
+.java-modal-text{color:#d4d4d8;line-height:1.65}
+body.light .java-modal-text{color:#3f3f46}
+.java-modal-close{position:absolute;top:1rem;right:1rem;width:2.5rem;height:2.5rem;border-radius:999px;background:rgba(99,102,241,.18);color:inherit;border:1px solid rgba(129,140,248,.4);cursor:pointer;font-size:1.1rem}
+.java-modal-close:hover{background:rgba(99,102,241,.35)}
+.java-shot{margin:0 0 1.5rem}
+.java-shot img{width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.12)}
+.java-shot figcaption{margin-top:.5rem;font-size:.85rem;color:#a1a1aa;text-align:center}
+body.light .java-shot figcaption{color:#52525b}
+body.modal-open{overflow:hidden}
