@@ -62,3 +62,6 @@ body.light .gold-btn.text-white{color:#fff!important}
 body.light .gold-btn{border-color:#f7f5ef!important}
 body.light .text-zinc-100{color:#26262f!important}
 
+body.light .sprach-badge{background:#ffffff!important;border-color:rgba(99,102,241,.35)!important;box-shadow:0 12px 30px rgba(79,70,229,.18)}
+body.light .sprach-badge .text-white{color:#17171f!important}
+body.light .sprach-badge .text-zinc-400{color:#6b6b76!important}
