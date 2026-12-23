@@ -82,3 +82,23 @@ body.light .java-modal-text{color:#3f3f46}
 .java-shot figcaption{margin-top:.5rem;font-size:.85rem;color:#a1a1aa;text-align:center}
 body.light .java-shot figcaption{color:#52525b}
 body.modal-open{overflow:hidden}
+
+/* --- Responsive mobile (2026-12-24) --- */
+html,body{overflow-x:hidden;max-width:100%}
+img{max-width:100%}
+.java-shot img{display:block;height:auto;object-fit:contain}
+.java-modal-card{max-height:92dvh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#toast{max-width:calc(100vw - 2.5rem)}
+@media (max-width:640px){
+  .java-modal{padding:.5rem;align-items:center}
+  .java-modal-card{width:100%;max-height:calc(100dvh - 1rem);padding:1.25rem 1rem;border-radius:18px}
+  .java-modal-card h3{font-size:1.35rem;line-height:1.25;padding-right:3.25rem;overflow-wrap:break-word}
+  .java-modal-text{font-size:.95rem}
+  .java-modal-close{position:sticky;float:right;top:0;width:2.75rem;height:2.75rem;min-width:2.75rem;z-index:2}
+  .java-shot{margin-bottom:1.25rem}
+  .java-shot img{width:100%;height:auto;border-radius:12px}
+  #java-card{padding:1.25rem}
+  #projekte .card-hover img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+  #erfahrung img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+  .sprach-badge{left:-.5rem}
+}
